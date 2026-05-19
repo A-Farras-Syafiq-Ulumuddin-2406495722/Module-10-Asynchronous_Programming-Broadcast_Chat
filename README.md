@@ -16,3 +16,6 @@ You can see from the image that the left most terminal is where the server are r
 I found that in `client.rs` and `server.rs` does use the same websocket protocol. In server (line 48), it use TcpListener which bind to that websocket protocol and for client (line 10), it use kind like ClientBuilder which gets URI that also use the same websocket protocol.
 
 # Experiment 2.3
+![alt text](image/2-3.png)
+
+I modify the code by adding a mutable variable that adds the text with the address of the client, which you can see in line 30 in `server.rs` and it make sense because this part of code only send the text only so if we wants to add the client's port then it should put in the same place as the text.
